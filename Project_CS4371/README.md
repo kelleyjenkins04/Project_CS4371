@@ -85,3 +85,16 @@ Once it opens in your browser, restart the kernel and run all cells from top to 
 ---
 
 ## Research Papers 
+
+### Studied Paper
+Mohammadi, A., Ghahramani, H., Asghari, S. A., & Aminian, M. (2024). Securing healthcare with deep learning: A CNN-based model for medical IoT threat detection. In *2024 19th Iranian Conference on Intelligent Systems (ICIS)* (pp. 168–173). IEEE. https://arxiv.org/abs/2410.23306
+
+### Prior Research (Foundation)
+Dadkhah, S., Pinto Neto, E. C., Ferreira, R., Molokwu, R. C., Sadeghi, S., & Ghorbani, A. A. (2024). CICIoMT2024: A benchmark dataset for multi-protocol security assessment of IoMT. *Internet of Things, 28*, 101351. https://doi.org/10.1016/j.iot.2024.101351 (preprint: https://www.preprints.org/manuscript/202402.0898)
+
+**How it helped us:** This is the paper that created the CICIoMT2024 dataset our entire project runs on. Its description of the 40-device testbed, the 18 attacks grouped into five categories, and the Wi-Fi, MQTT, and Bluetooth traffic captures is what the 2/6/19-class label mapping in `data_loader.py` is built around. It also set the Logistic Regression, AdaBoost, Random Forest, and DNN baselines that the CNN paper compares itself against. Since the CNN authors didn't release code for those baselines, we rebuilt Random Forest and Logistic Regression ourselves so the comparison would be fair, and found that Random Forest reaches 99.64% accuracy, on par with the CNN. The dataset's heavy skew toward DDoS and DoS traffic is also what led us to test class weighting and SMOTE.
+
+### Later Work (Builds on the Studied Paper)
+Uddin, M. A., Chu, N. H., & Rafeh, R. (2025). A hierarchical IDS for zero-day attack detection in Internet of Medical Things networks. *arXiv preprint* arXiv:2508.10346. https://arxiv.org/abs/2508.10346
+
+**How it helped us:** This paper cites the CNN study and lists its results (99% accuracy, 98% F1-score) in its comparison table, which gave us an independent reading of the original numbers to check our reproduction against. It also points out that the CNN can only detect attacks it was trained on, which reinforced our decision to look past the headline accuracy. Our per-class results (`notebooks/results/per_class.csv`, `assets/03_per_class_recall_heatmap.png`) show weak classes such as `Recon-Ping_Sweep` and `MQTT-Malformed_Data` that a ~99% headline score hides. The zero-day detection approach it proposes (meta-learning and one-class classification) is outside the scope of our project, so we note it as a direction for future work.
