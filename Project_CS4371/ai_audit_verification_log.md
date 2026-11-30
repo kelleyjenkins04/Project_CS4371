@@ -39,9 +39,9 @@ One log per team, kept in the root of your GitHub repository and updated as you 
 | 5 | 11/24 | Archaeologist | | | | | |
 | 6 | 11/25 | Researcher | I asked the AI to explain what SMOTE was. The AI gave an accurate review of the topic. The AI gave a similar explanation of SMOTE that all other sources gave. | OK | yes | I investigated online textbooks and other online resources to verify that SMOTE was what the AI produced | Kelley Jenkins |
 | 7 | 11/25 | Researcher | After confirming SMOTE was going to be used for this project, I asked AI to help produce the code for using SMOTE, as I had never seen it before. | OK | yes | I ran the code and everything seemed to work. Additionally, I ran the code through other AI agents to see what different agents thought of the code. Finally, I compared the code to some of the code found in textbooks that I had read through. | Kelley Jenkins |
-| 8 | | | | | | | |
-| 9 | | | | | | | |
-| 10 | | | | | | | |
+| 8 | 11/25 | Reviewer | Suggested Dadkhah et al. (2024), the CICIoMT2024 dataset paper, as our foundational prior paper, with a full APA citation. | OK | Partially | Confirmed the paper via its preprint and the UNB dataset page. Still checking the DOI for the volume and article number. | Spencer Johnson |
+| 9 | 11/26 | Reviewer | Suggested Uddin et al. (2025, arXiv:2508.10346) as later work that cites our paper and notes the CNN can't detect zero-day attacks. | OK | yes | Checked the citation and comparison table (Table VI) in the arXiv paper. | Spencer Johnson |
+| 10 | 11/27 | Reviewer | Wrote "How it helped us" paragraphs for the slides and README; the slide version added two claims our group didn't make. | OC | Partially | Compared with our repo and slides; README version holds up, slide claims [kept / edited]. | Spencer Johnson |
 
 ---
 
