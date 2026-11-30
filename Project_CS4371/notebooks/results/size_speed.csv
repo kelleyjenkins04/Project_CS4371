@@ -1,0 +1,2 @@
+Model,Parameters,File size (KB),Inference (ms/sample),Std (ms)
+CNN (light),5699,103.4,13.696,1.478
