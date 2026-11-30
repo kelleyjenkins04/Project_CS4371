@@ -29,8 +29,8 @@ This repository contains the implementation and evaluation for detecting cyberat
 ### 1. Clone the Repository
 Open your terminal and clone this repo to your computer:
 ```bash
-git clone <your-repository-url>
-cd <your-repository-folder>
+git clone <https://github.com/kelleyjenkins04/Project_CS4371.git>
+cd <https://github.com/kelleyjenkins04/Project_CS4371.git>
 ```
 
 ### 2. Install the Required Libraries
