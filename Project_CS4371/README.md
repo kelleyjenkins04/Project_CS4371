@@ -182,7 +182,6 @@ Dadkhah, S., Pinto Neto, E. C., Ferreira, R., Molokwu, R. C., Sadeghi, S., & Gho
 
 *Reported numbers are from Table 1 of the CNN paper, which takes its baseline numbers from Dadkhah et al. Our numbers are from `notebooks/results/comparison.csv`.*
 
-<img src="assets/07_reported_vs_reproduced.png" alt="19-class results reported in the CNN paper vs. our re-run" width="600">
 
 **What we found:** When we re-ran Random Forest ourselves, it reached 99.6% accuracy and 0.917 macro-F1 on 19 classes, far above the 73.3% the CNN paper lists for it. The CNN paper's claim of beating "previous state-of-the-art" models rests on baseline numbers taken from Dadkhah et al., and the paper doesn't say it re-ran them in its own setup. In our setup, a plain Random Forest matches the CNN on accuracy and beats our light CNN on macro-F1. We can't tell from the papers alone why the original baselines scored so much lower, but it shows the comparison in the CNN paper isn't apples-to-apples.
 
