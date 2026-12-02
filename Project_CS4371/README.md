@@ -65,13 +65,13 @@ Once it opens in your browser, restart the kernel and run all cells from top to 
 ---
 
 ### Results
-<img src="assets/01_headline_vs_macro_f1.png" alt="Alt text description" width="500">
+<img src="assets/01_headline_vs_macro_f1.png" alt="Alt text description" width="600">
 
-<img src="assets/03_per_class_recall_heatmap.png" alt="Alt text description" width="500">
+<img src="assets/03_per_class_recall_heatmap.png" alt="Alt text description" width="600">
 
-<img src="04_weak_class_recall.png" alt="Alt text description" width="500">
+<img src="assets/04_weak_class_recall.png" alt="Alt text description" width="600">
 
-<img src="assets/06_cm19_original_cnn.png" alt="Alt text description" width="500">
+<img src="assets/06_cm19_original_cnn.png" alt="Alt text description" width="600">
 
 ---
 ### What Works
