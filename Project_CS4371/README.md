@@ -101,13 +101,13 @@ SMOTE uses k-nearest neighbors, so there must be a determination of how many nea
 **5. Lighter CNN**<br>
 &emsp;Now, we have moved on to evaluating a smaller CNN model. This lighter CNN model is almost the exact same as the original CNN model. The differences are as follows.
 
-Original CNN filters (1st layer) = 32
-Lighter CNN filters (1st layer) = 8
-Original CNN filters (2nd layer)= 64
-Lighter CNN filters (2nd layer) = 16
-Original CNN layer contains 128 neurons
-Lighter CNN layer contains 32 neurons
-
+1. Original CNN filters (1st layer) = 32
+2. Lighter CNN filters (1st layer) = 8
+3. Original CNN filters (2nd layer)= 64
+4. Lighter CNN filters (2nd layer) = 16
+5. Original CNN layer contains 128 neurons
+6. Lighter CNN layer contains 32 neurons
+   
 Training is first done on the original data, then the model is trained on the SMOTE training data
 <img src="assets/01_headline_vs_macro_f1.png" alt="Alt text description" width="600">
 
