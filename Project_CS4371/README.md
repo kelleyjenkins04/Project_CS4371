@@ -144,8 +144,6 @@ Training is first done on the original data, then the model is trained on the SM
 
 ## Research Papers
 
-*Reviewed by: Spencer Johnson*
-
 ### Studied Paper
 Mohammadi, A., Ghahramani, H., Asghari, S. A., & Aminian, M. (2024). Securing healthcare with deep learning: A CNN-based model for medical IoT threat detection. In *2024 19th Iranian Conference on Intelligent Systems (ICIS)* (pp. 168–173). IEEE. https://arxiv.org/abs/2410.23306
 
