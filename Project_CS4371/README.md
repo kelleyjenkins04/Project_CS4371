@@ -65,7 +65,15 @@ Once it opens in your browser, restart the kernel and run all cells from top to 
 ---
 
 ### Results
+<img src="assets/01_headline_vs_macro_f1.png" alt="Alt text description" width="500">
+
+<img src="assets/03_per_class_recall_heatmap.png" alt="Alt text description" width="500">
+
+<img src="04_weak_class_recall.png" alt="Alt text description" width="500">
+
 <img src="assets/06_cm19_original_cnn.png" alt="Alt text description" width="500">
+
+---
 ### What Works
 * **Data Loading & Preprocessing (`data_loader.py`):** Reads all the CSV files, groups them into 2, 6, or 19 attack types, scales the numbers properly (fitting `StandardScaler` only on the training data so there is no data leakage), and reshapes the data for both standard ML models and the 1D-CNN.
 * **Original 1D-CNN (`main.py` & `model.py`):** Runs cleanly from the command line and prints out test accuracy, precision, recall, F1-score, and a confusion matrix.
