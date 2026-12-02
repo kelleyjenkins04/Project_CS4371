@@ -70,21 +70,21 @@ Once it opens in your browser, restart the kernel and run all cells from top to 
 2. After, address class imbalance to see if giving more importance to underrepresented classes can improve the metrics for the random forest baseline model by automatically assigning higher weights to classes that are underrepresented in the dataset.
 3. Next, implement SMOTE (Synthetic Minority Over-Sampling Technique) in an additional way to address class imbalance.
 4. Lastly, use these techniques that address class imbalance in a lighter CNN with fewer CNN layers.
-   <br>
+   <br><br>
 ### Explanation
 **1. Loading Data**<br>
 Here, we begin by loading the data. We find the file path, and then load the data using the provided data loader function given by the authors of the original paper/code. We do this in order to ensure that the way in which data is loaded is consistent. Data is then flattened for CNN use. CNNs expect data in 3-D format (x,y,z) while traditional machine learning models expect 2-D format (x,y). The data is converted into integer labels because earlier, the labels were converted to one-hot encoded representations. Traditional machine learning models expect integer representations. We need to find the largest value across each row, so we use axis=1. This identifies the position of the largest value when used in combination with np.argmax(). Finally, we tell the CNN the dimensions of the input and the number of output neurons.
-<br>
+<br><br>
 **2. Baselines: Random Forest and Logistic Regression**<br>
 Next, we are going to reproduce the baseline models that were used in the original paper. We do this because the original paper had no code for these models.
 Random Forest: Combines multiple decision trees. We create 100 decision trees to be combined later and use all available CPUs.
 Logistic Regression: Estimates the probability that a data point belongs to a class. We let the optimized algorithm run 1000 times in order to find the coefficients.
 The remaining code iterates through every model. Each iteration provides the name of the model and the actual model itself. We train the model using .fit() while passing the training features(X_train_flat) and the training labels (y_train).
 After training, the model is tested, and the metrics and results for each class are printed.
-<br>
+<br><br>
 **3. Random Forest With Class Weighting**<br>
 We now attempt to address class imbalance. We are attempting to see if giving more importance to underrepresented classes can improve the metrics for the random forest baseline model. rf_weighted is like the random forest above except that class_weight = "balanced automatically assigns higher weights to classes that are underrepresented in the data set. We then train and predict using the new weighted random forest.
-<br>
+<br><br>
 **4. SMOTE (training data only)**<br>
 Implementing SMOTE (Synthetic Minority Over-Sampling Technique) in an additional way to address class imbalance. SMOTE creates synthetic training examples for each underrepresented class. This enables a model to have more examples of rare classes. This can lead to better metrics for the underrepresented class when it comes to testing.
 
@@ -97,7 +97,7 @@ Choose 4 classes to use SMOTE with:
 50,000 examples for these classes are required. If the class does not have 50,000 examples, then more examples are created until the limit is reached.
 SMOTE works with numerical labels, so the cid variable holds the label associated with each class. Then, each class is checked to see if there are more than 2 examples, and skips classes that already have more than 50,000.
 SMOTE uses k-nearest neighbors, so there must be a determination of how many nearest neighbors will be used. SMOTE interpolates between observations in the same minority class using the k-nearest neighbors.
-<br>
+<br><br>
 **5. Lighter CNN**<br>
 Now, we have moved on to evaluating a smaller CNN model. This lighter CNN model is almost the exact same as the original CNN model. The differences are as follows.
 
