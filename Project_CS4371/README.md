@@ -76,6 +76,7 @@ Once it opens in your browser, restart the kernel and run all cells from top to 
 ### Explanation
 **1. Loading Data**<br>
 &emsp;Here, we begin by loading the data. We find the file path, and then load the data using the provided data loader function given by the authors of the original paper/code. We do this in order to ensure that the way in which data is loaded is consistent. Data is then flattened for CNN use. CNNs expect data in 3-D format (x,y,z) while traditional machine learning models expect 2-D format (x,y). The data is converted into integer labels because earlier, the labels were converted to one hot encoded representations. Traditional machine learning models expect integer representations. We need to find the largest value across each row, so we use axis=1. This identifies the position of the largest value when used in combination with np.argmax(). Finally, we tell the CNN the dimensions of the input and the number of output neurons.
+ https://www.unb.ca/cic/datasets/iomt-dataset-2024.html 
 <br><br>
 **2. Baselines: Random Forest and Logistic Regression**<br>
 &emsp;Next, we are going to reproduce the baseline models that were used in the original paper. We do this because the original paper had no code for these models.
