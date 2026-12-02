@@ -64,7 +64,12 @@ Once it opens in your browser, restart the kernel and run all cells from top to 
 
 ---
 
-### Results
+### Goals, Explanation, and Results
+* **GOALS:** 
+1. Reproduce the baseline models that were used in the original paper using a Random Forest model and a Logistic Regression Model.
+2. After, address class imbalance to see if giving more importance to underrepresented classes can improve the metrics for the random forest baseline model by automatically assigning higher weights to classes that are underrepresented in the data set.
+3. Lastly, implement SMOTE (Synthetic Minority Over-Sampling Technique) in an additional way to address class imbalance.
+
 <img src="assets/01_headline_vs_macro_f1.png" alt="Alt text description" width="600">
 
 <img src="assets/03_per_class_recall_heatmap.png" alt="Alt text description" width="600">
