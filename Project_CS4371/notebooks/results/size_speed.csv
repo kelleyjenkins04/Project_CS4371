@@ -1,2 +1,3 @@
-Model,Parameters,File size (KB),Inference (ms/sample),Std (ms)
-CNN (light),5699,103.4,13.696,1.478
+version https://git-lfs.github.com/spec/v1
+oid sha256:20c629cbabf994301b88eb348018b632da006c64f1e7d6886d7324fdf323855f
+size 101

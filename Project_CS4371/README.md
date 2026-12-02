@@ -1,5 +1,5 @@
 
-This repository contains the implementation and evaluation for detecting cyberattacks in Internet of Medical Things (IoMT) networks using the CICIoMT2024 dataset. It reproduces the baseline 1D Convolutional Neural Network (CNN) architecture (`main.py`, `model.py`, `data_loader.py`) and expands upon it in `fair_eval_light.ipynb` by evaluating traditional machine learning baselines, class imbalance mitigation, and a ligher CNN model designed for resource-constrained IoMT devices.
+This repository contains the implementation and evaluation for detecting cyberattacks in Internet of Medical Things (IoMT) networks using the CICIoMT2024 dataset. It reproduces the baseline 1D Convolutional Neural Network (CNN) architecture (`main.py`, `model.py`, `data_loader.py`) and expands upon it in `project.ipynb` by evaluating traditional machine learning baselines, class imbalance mitigation, and a ligher CNN model designed for resource-constrained IoMT devices.
 
 ---
 
@@ -44,6 +44,8 @@ pip install tensorflow scikit-learn imbalanced-learn pandas numpy jupyter
 
 Download the CICIoMT2024 dataset (the CSV version).
 
+**Dataset is also under train and test. Above is optional**
+
 Put the training files inside data/train/ and the testing files inside data/test/.
 
 ### 4. Run the Code
@@ -55,10 +57,10 @@ cd src
 python main.py --class_config 19
 ```
 
-#### Running Our Fair Evaluation Notebook (`fair_eval_light.ipynb`)
+#### Running Our Fair Evaluation Notebook (`project.ipynb`)
 To run our experiments with Random Forest, SMOTE, and the Light CNN:
 ```bash
-jupyter notebook fair_eval_light.ipynb
+jupyter notebook project.ipynb
 ```
 Once it opens in your browser, restart the kernel and run all cells from top to bottom. *(Note: Make sure the notebook is inside a subfolder like `notebooks/`, or update `../src` and `../data` in the third code cell if you keep it in the main folder).*
 
@@ -73,7 +75,7 @@ Once it opens in your browser, restart the kernel and run all cells from top to 
    <br><br>
 ### Explanation
 **1. Loading Data**<br>
-&emsp;Here, we begin by loading the data. We find the file path, and then load the data using the provided data loader function given by the authors of the original paper/code. We do this in order to ensure that the way in which data is loaded is consistent. Data is then flattened for CNN use. CNNs expect data in 3-D format (x,y,z) while traditional machine learning models expect 2-D format (x,y). The data is converted into integer labels because earlier, the labels were converted to one-hot encoded representations. Traditional machine learning models expect integer representations. We need to find the largest value across each row, so we use axis=1. This identifies the position of the largest value when used in combination with np.argmax(). Finally, we tell the CNN the dimensions of the input and the number of output neurons.
+&emsp;Here, we begin by loading the data. We find the file path, and then load the data using the provided data loader function given by the authors of the original paper/code. We do this in order to ensure that the way in which data is loaded is consistent. Data is then flattened for CNN use. CNNs expect data in 3-D format (x,y,z) while traditional machine learning models expect 2-D format (x,y). The data is converted into integer labels because earlier, the labels were converted to one hot encoded representations. Traditional machine learning models expect integer representations. We need to find the largest value across each row, so we use axis=1. This identifies the position of the largest value when used in combination with np.argmax(). Finally, we tell the CNN the dimensions of the input and the number of output neurons.
 <br><br>
 **2. Baselines: Random Forest and Logistic Regression**<br>
 &emsp;Next, we are going to reproduce the baseline models that were used in the original paper. We do this because the original paper had no code for these models.
@@ -93,7 +95,7 @@ After training, the model is tested, and the metrics and results for each class 
 **4. SMOTE (training data only)**<br>
 &emsp;Implementing SMOTE (Synthetic Minority Over-Sampling Technique) in an additional way to address class imbalance. SMOTE creates synthetic training examples for each underrepresented class. This enables a model to have more examples of rare classes. This can lead to better metrics for the underrepresented class when it comes to testing.
 
-Choose 4 classes to use SMOTE with: 
+Choosen classes to use SMOTE with: 
 1. Spoofing
 2. Recon-VulScan
 3. Recon-OS_Scan
@@ -124,19 +126,18 @@ Training is first done on the original data, then the model is trained on the SM
 ### What Works
 * **Data Loading & Preprocessing (`data_loader.py`):** Reads all the CSV files, groups them into 2, 6, or 19 attack types, scales the numbers properly (fitting `StandardScaler` only on the training data so there is no data leakage), and reshapes the data for both standard ML models and the 1D-CNN.
 * **Original 1D-CNN (`main.py` & `model.py`):** Runs cleanly from the command line and prints out test accuracy, precision, recall, F1-score, and a confusion matrix.
-* **Baseline Models (`fair_eval_light.ipynb`):** We recreated the Random Forest and Logistic Regression baselines that were mentioned in the original paper (since the authors didn't include code for them). On the 19-class test set (~1.61 million rows), Random Forest gets **99.64% accuracy** (0.917 Macro-F1), while Logistic Regression gets **76.03% accuracy** (0.536 Macro-F1).
-* **Imbalance Fixes (`fair_eval_light.ipynb`):**
+* **Baseline Models (`project.ipynb`):** We recreated the Random Forest and Logistic Regression baselines that were mentioned in the original paper (since the authors didn't include code for them). On the 19-class test set (~1.61 million rows), Random Forest gets **99.64% accuracy** (0.917 Macro-F1), while Logistic Regression gets **76.03% accuracy** (0.536 Macro-F1).
+* **Imbalance Fixes (`project.ipynb`):**
   * **Class Weighting** on Random Forest (`class_weight="balanced"`) works and slightly nudges Macro-F1 up to `0.9174`.
   * **SMOTE** works on the training set only—we oversampled four weak classes (`Spoofing`, `Recon-VulScan`, `Recon-OS_Scan`, and `MQTT-Malformed_Data`) up to 50,000 samples each while keeping the test set completely untouched.
-* **Light CNN & Speed/Size Testing (`fair_eval_light.ipynb`):** Our smaller CNN (`8` and `16` filters instead of `32` and `64`, and `32` dense neurons instead of `128`) trains with early stopping and achieves **98.70% accuracy**. It only has **5,699 parameters**, takes up **103.4 KB** on disk, and runs on a CPU in about **13.7 ms per sample**.
+* **Light CNN & Speed/Size Testing (`project.ipynb`):** Our smaller CNN (`8` and `16` filters instead of `32` and `64`, and `32` dense neurons instead of `128`) trains with early stopping and achieves **98.70% accuracy**. It only has **5,699 parameters**, takes up **103.4 KB** on disk, and runs on a CPU in about **13.7 ms per sample**.
 * **Saving Results:** The notebook automatically creates a `results/` folder and saves `comparison.csv`, `per_class.csv`, `size_speed.csv`, and the trained `cnn_light.keras` file.
 
 ### What Doesn't Work 
 * **SMOTE Hurt Overall Macro-F1 on the Light CNN:** While SMOTE helped the Light CNN catch more `MQTT-Malformed_Data` attacks (recall jumped from `0.37` to `0.71`), it caused more false alarms on `Spoofing` and `Recon-OS_Scan`. Because of that, overall Macro-F1 actually dropped from `0.757` (`CNN (light)`) to `0.726` (`CNN (light + SMOTE)`).
 * **`Recon-Ping_Sweep` Was Left Out of SMOTE:** Because `Recon-Ping_Sweep` only had 589 training examples, we didn't include it in our SMOTE target list. As a result, `CNN (light + SMOTE)` got a `0.00` F1-score on that specific class.
-* **Inline `%pip install` Cells:** The notebook still has `%pip install` cells at the top, which can be slow to re-run if you already have everything installed.
 * **Slow CPU Timing Loop:** Our CPU speed test loops through 500 samples one by one in standard TensorFlow (`for i in range(len(sample))`), which measures Python overhead rather than how fast the model would run if converted to TensorFlow Lite for an actual medical device.
-* **Long Run Time** Our tests runs took several hours to complete everything.
+* **Long Run Time** Our tests runs took a long time to complete everything.
 
 ---
 
