@@ -82,8 +82,12 @@ Logistic Regression: Estimates the probability that a data point belongs to a cl
 The remaining code iterates through every model. Each iteration provides the name of the model and the actual model itself. We train the model using .fit() while passing the training features(X_train_flat) and the training labels (y_train).
 After training, the model is tested, and the metrics and results for each class are printed.
 <br><br>
+<img src="assets/06_cm19_original_cnn.png" alt="Alt text description" width="600">
+<br><br>
 **3. Random Forest With Class Weighting**<br>
 &emsp;We now attempt to address class imbalance. We are attempting to see if giving more importance to underrepresented classes can improve the metrics for the random forest baseline model. rf_weighted is like the random forest above except that class_weight = "balanced automatically assigns higher weights to classes that are underrepresented in the data set. We then train and predict using the new weighted random forest.
+<br><br>
+<img src="assets/01_headline_vs_macro_f1.png" alt="Alt text description" width="600">
 <br><br>
 **4. SMOTE (training data only)**<br>
 &emsp;Implementing SMOTE (Synthetic Minority Over-Sampling Technique) in an additional way to address class imbalance. SMOTE creates synthetic training examples for each underrepresented class. This enables a model to have more examples of rare classes. This can lead to better metrics for the underrepresented class when it comes to testing.
@@ -109,13 +113,11 @@ SMOTE uses k-nearest neighbors, so there must be a determination of how many nea
 6. Lighter CNN layer contains 32 neurons
    
 Training is first done on the original data, then the model is trained on the SMOTE training data
-<img src="assets/01_headline_vs_macro_f1.png" alt="Alt text description" width="600">
+
 
 <img src="assets/03_per_class_recall_heatmap.png" alt="Alt text description" width="600">
 
 <img src="assets/04_weak_class_recall.png" alt="Alt text description" width="600">
-
-<img src="assets/06_cm19_original_cnn.png" alt="Alt text description" width="600">
 
 ---
 ### What Works
