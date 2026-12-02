@@ -69,8 +69,9 @@ Once it opens in your browser, restart the kernel and run all cells from top to 
 1. Reproduce the baseline models that were used in the original paper using a Random Forest model and a Logistic Regression Model.
 2. After, address class imbalance to see if giving more importance to underrepresented classes can improve the metrics for the random forest baseline model by automatically assigning higher weights to classes that are underrepresented in the dataset.
 3. Next, implement SMOTE (Synthetic Minority Over-Sampling Technique) in an additional way to address class imbalance.
-4. Lastly, use these techniques that address class imbalance in a lighter CNN with fewer CNN layers. 
-**Explanation:** 
+4. Lastly, use these techniques that address class imbalance in a lighter CNN with fewer CNN layers.
+   
+### Explanation
 **1. Loading Data**
 Here, we begin by loading the data. We find the file path, and then load the data using the provided data loader function given by the authors of the original paper/code. We do this in order to ensure that the way in which data is loaded is consistent. Data is then flattened for CNN use. CNNs expect data in 3-D format (x,y,z) while traditional machine learning models expect 2-D format (x,y). The data is converted into integer labels because earlier, the labels were converted to one-hot encoded representations. Traditional machine learning models expect integer representations. We need to find the largest value across each row, so we use axis=1. This identifies the position of the largest value when used in combination with np.argmax(). Finally, we tell the CNN the dimensions of the input and the number of output neurons.
 
